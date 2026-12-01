@@ -106,5 +106,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { outcomeMessage: outcomeMessage };
+  module.exports = { outcomeMessage: outcomeMessage, handleSubmit: handleSubmit };
 }
