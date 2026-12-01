@@ -26,17 +26,17 @@ resource "aws_apigatewayv2_authorizer" "shoppers" {
 }
 
 resource "aws_apigatewayv2_route" "post_orders" {
-  api_id    = aws_apigatewayv2_api.grotto.id
-  route_key = "POST /api/orders"
-  target    = "integrations/${aws_apigatewayv2_integration.grotto.id}"
+  api_id             = aws_apigatewayv2_api.grotto.id
+  route_key          = "POST /api/orders"
+  target             = "integrations/${aws_apigatewayv2_integration.grotto.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.shoppers.id
 }
 
 resource "aws_apigatewayv2_route" "get_orders" {
-  api_id    = aws_apigatewayv2_api.grotto.id
-  route_key = "GET /api/orders"
-  target    = "integrations/${aws_apigatewayv2_integration.grotto.id}"
+  api_id             = aws_apigatewayv2_api.grotto.id
+  route_key          = "GET /api/orders"
+  target             = "integrations/${aws_apigatewayv2_integration.grotto.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.shoppers.id
 }

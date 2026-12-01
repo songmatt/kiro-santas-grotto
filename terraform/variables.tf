@@ -52,3 +52,13 @@ variable "santas_grotto_client_secret" {
   default     = ""
   sensitive   = true
 }
+
+# Permanent password for the five synthetic shoppers. Passed in the git-ignored
+# terraform.tfvars. Without it the shoppers are created with no usable password
+# (invitations are suppressed), so nobody could sign in.
+variable "shopper_password" {
+  description = "Password for shopper1..5@example.com (synthetic accounts). Must meet the Cognito default policy."
+  type        = string
+  default     = null
+  sensitive   = true
+}

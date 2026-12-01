@@ -6,9 +6,9 @@
 
 var ORDERS_URL = "/api/orders";
 
-// Task 7.3 replaces this with the signed-in shopper's access token.
+// The signed-in shopper's access token (see auth.js), or undefined.
 function getToken() {
-  return undefined;
+  return typeof window !== "undefined" && window.GrottoAuth ? window.GrottoAuth.getToken() : undefined;
 }
 
 // Pure: maps the API outcome to { kind, text }. `response` is { status, body },

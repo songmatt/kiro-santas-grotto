@@ -33,6 +33,7 @@ resource "aws_cognito_user" "shopper" {
   user_pool_id   = aws_cognito_user_pool.shoppers.id
   username       = "shopper${count.index + 1}@example.com"
   message_action = "SUPPRESS"
+  password       = var.shopper_password
 
   attributes = {
     email          = "shopper${count.index + 1}@example.com"
