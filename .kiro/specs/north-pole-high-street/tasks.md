@@ -99,24 +99,24 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
 - [ ] 4. Checkpoint - order logic complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Terraform for API, Lambda and receipts table
-  - [ ] 5.1 Write provider, variables and DynamoDB table
+- [x] 5. Terraform for API, Lambda and receipts table
+  - [x] 5.1 Write provider, variables and DynamoDB table
     - `providers.tf`: AWS provider with `default_tags` (`team`, `workshop = "north-pole-20261201"`), region from variable, local backend
     - `variables.tf`: `region`, `team`, `registry_url`, `registry_token_url`, per-shop client ID and secret (sensitive)
     - `dynamodb.tf`: `receipts` table, on-demand, keys `purchaser` and `order_id`
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 7.1_
 
-  - [ ] 5.2 Write Lambda and IAM role
+  - [x] 5.2 Write Lambda and IAM role
     - `lambda.tf`: `runtime = "python3.13"`, `handler = "grotto.handler.lambda_handler"`, `data "archive_file"` zipping the `src/` directory (`source_dir`, excluding `__pycache__`) with `source_code_hash` from the archive, env `RECEIPTS_TABLE` and empty `REGISTRY_URL`
     - Least privilege role: `dynamodb:PutItem` and `Query` on the table, CloudWatch Logs write
     - _Requirements: 15.1, 15.6, 10.1_
 
-  - [ ] 5.3 Write HTTP API
+  - [x] 5.3 Write HTTP API
     - `apigw.tf`: HTTP API (payload format 2.0), Lambda integration, routes `POST /api/orders` and `GET /api/orders`, auto-deploy stage
     - Authorizer is added in task 7; the handler already returns 401 without a `sub` claim, so the routes are safe in the meantime
     - _Requirements: 11.1, 15.1_
 
-  - [ ]* 5.4 Validate Terraform
+  - [x]* 5.4 Validate Terraform
     - Run `terraform fmt -check` and `terraform validate`, fix any findings
     - _Requirements: 15.1, 15.2_
 
