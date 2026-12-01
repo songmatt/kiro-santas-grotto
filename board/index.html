@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>North Pole High Street: build board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #1f1a1a; color: #fff; }
+  header { padding: 20px 30px 4px; }
+  h1 { margin: 0 0 4px; font-size: 22px; color: #ffb6c8; }
+  .hint { margin: 0; font-size: 12px; color: #bbb; }
+  #status { margin-left: 8px; color: #8fd694; }
+  #status.err { color: #ff8a8a; }
+  main { display: flex; gap: 16px; padding: 16px 30px 30px; align-items: flex-start; }
+  .col { flex: 1; min-width: 260px; background: #2b2424; border: 1px solid #4a3d3d; border-radius: 8px; padding: 12px; min-height: 200px; }
+  .col.over { border-color: #ffb6c8; }
+  .col h2 { margin: 0 0 12px; font-size: 15px; }
+  .card { background: #3a2f2f; border: 1px solid #ffb6c8; border-radius: 6px; padding: 10px; margin-bottom: 10px; cursor: grab; }
+  .card.dragging { opacity: .4; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #7a4f10; text-align: center; line-height: 22px; font-size: 13px; font-weight: bold; }
+  .title { flex: 1; font-weight: bold; font-size: 14px; }
+  .text { margin: 8px 0 0; font-size: 12px; color: #ccc; line-height: 1.4; }
+  .note { margin: 6px 0 0; font-size: 11px; color: #f2c14e; }
+  button { background: #4a3d3d; color: #fff; border: 1px solid #6a5a5a; border-radius: 4px; cursor: pointer; padding: 2px 8px; }
+  button:disabled { opacity: .3; cursor: default; }
+  button:focus-visible { outline: 2px solid #ffb6c8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>North Pole High Street: build board</h1>
+  <p class="hint">Drag a card to another column, or use the arrow buttons. Changes save to board.json.<span id="status" role="status"></span></p>
+</header>
+<main id="board"></main>
+<script>
+  var state = null;
+  var statusEl = document.getElementById("status");
+  var boardEl = document.getElementById("board");
+
+  function setStatus(msg, isErr) {
+    statusEl.textContent = msg ? " " + msg : "";
+    statusEl.className = isErr ? "err" : "";
+  }
+
+  function save() {
+    fetch("board.json", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      setStatus("Saved");
+    }).catch(function () {
+      setStatus("Could not save. Is server.py running?", true);
+    });
+  }
+
+  function move(cardId, columnId) {
+    var card = state.cards.find(function (c) { return c.id === cardId; });
+    if (!card || card.column === columnId) return;
+    card.column = columnId;
+    render();
+    save();
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    boardEl.textContent = "";
+    state.columns.forEach(function (col, ci) {
+      var cards = state.cards.filter(function (c) { return c.column === col.id; });
+      var colEl = el("section", "col");
+      colEl.appendChild(el("h2", "", col.title + " (" + cards.length + ")"));
+      colEl.addEventListener("dragover", function (e) { e.preventDefault(); colEl.classList.add("over"); });
+      colEl.addEventListener("dragleave", function () { colEl.classList.remove("over"); });
+      colEl.addEventListener("drop", function (e) {
+        e.preventDefault();
+        colEl.classList.remove("over");
+        move(Number(e.dataTransfer.getData("text/plain")), col.id);
+      });
+      cards.forEach(function (card) {
+        var c = el("article", "card");
+        c.draggable = true;
+        c.addEventListener("dragstart", function (e) {
+          e.dataTransfer.setData("text/plain", String(card.id));
+          c.classList.add("dragging");
+        });
+        c.addEventListener("dragend", function () { c.classList.remove("dragging"); });
+        var top = el("div", "top");
+        top.appendChild(el("span", "num", String(card.id)));
+        top.appendChild(el("span", "title", card.title));
+        var left = el("button", "", "\u25C0");
+        left.setAttribute("aria-label", "Move " + card.title + " left");
+        left.disabled = ci === 0;
+        left.onclick = function () { move(card.id, state.columns[ci - 1].id); };
+        var right = el("button", "", "\u25B6");
+        right.setAttribute("aria-label", "Move " + card.title + " right");
+        right.disabled = ci === state.columns.length - 1;
+        right.onclick = function () { move(card.id, state.columns[ci + 1].id); };
+        top.appendChild(left);
+        top.appendChild(right);
+        c.appendChild(top);
+        c.appendChild(el("p", "text", card.text));
+        if (card.note) c.appendChild(el("p", "note", card.note));
+        colEl.appendChild(c);
+      });
+      boardEl.appendChild(colEl);
+    });
+  }
+
+  fetch("board.json").then(function (r) { return r.json(); }).then(function (d) {
+    state = d;
+    render();
+  }).catch(function () { setStatus("Could not load board.json", true); });
+</script>
+</body>
+</html>
