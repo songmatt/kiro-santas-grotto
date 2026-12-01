@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Pole High Street</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>North Pole High Street</h1>
+    <p>Two shops, one question each: are you allowed? Your Registry ID is checked and never kept.</p>
+  </header>
+
+  <main>
+    <section class="shop" aria-labelledby="wine-title">
+      <h2 id="wine-title">Mulled Wine Stall</h2>
+      <p>Mulled wine is for over 18s only.</p>
+      <form data-shop="mulled-wine-stall" autocomplete="off" novalidate>
+        <label for="wine-id">Registry ID</label>
+        <input id="wine-id" name="registry_id" type="password" inputmode="text"
+               autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NP-000000" required>
+        <label for="wine-qty">Cups</label>
+        <input id="wine-qty" name="quantity" type="number" min="1" step="1" value="1" required>
+        <button type="submit">Buy mulled wine</button>
+        <p class="result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="shop" aria-labelledby="grotto-title">
+      <h2 id="grotto-title">Santa's Grotto</h2>
+      <p>Grotto visits are for children on the Nice List.</p>
+      <form data-shop="santas-grotto" autocomplete="off" novalidate>
+        <label for="grotto-id">Registry ID</label>
+        <input id="grotto-id" name="registry_id" type="password" inputmode="text"
+               autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NP-000000" required>
+        <label for="grotto-qty">Visitors</label>
+        <input id="grotto-qty" name="quantity" type="number" min="1" step="1" value="1" required>
+        <button type="submit">Book a visit</button>
+        <p class="result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Synthetic data only.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

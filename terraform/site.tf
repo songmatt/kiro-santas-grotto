@@ -86,3 +86,15 @@ resource "aws_s3_object" "site" {
   etag         = filemd5("${local.site_dir}/${each.value}")
   content_type = lookup(local.content_types, reverse(split(".", each.value))[0], "application/octet-stream")
 }
+
+# config.js: Cognito settings for the browser, written by Terraform (task 7.2).
+resource "aws_s3_object" "config" {
+  bucket       = aws_s3_bucket.site.id
+  key          = "config.js"
+  content_type = "application/javascript; charset=utf-8"
+  content = "window.GROTTO_CONFIG = ${jsonencode({
+    cognitoDomain = "https://${aws_cognito_user_pool_domain.shoppers.domain}.auth.${var.region}.amazoncognito.com"
+    clientId      = aws_cognito_user_pool_client.site.id
+    redirectUri   = "https://${aws_cloudfront_distribution.site.domain_name}/"
+  })};\n"
+}

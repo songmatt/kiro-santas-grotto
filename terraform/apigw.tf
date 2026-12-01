@@ -1,5 +1,5 @@
-# HTTP API behind CloudFront /api/*. The JWT authorizer is added in task 7.2;
-# until then the handler returns 401 when the `sub` claim is missing.
+# HTTP API behind CloudFront /api/*. Both routes sit behind the shopper-pool JWT
+# authorizer; the handler also returns 401 when the `sub` claim is missing.
 resource "aws_apigatewayv2_api" "grotto" {
   name          = "${var.team}-grotto-api"
   protocol_type = "HTTP"
@@ -13,16 +13,32 @@ resource "aws_apigatewayv2_integration" "grotto" {
   payload_format_version = "2.0"
 }
 
+resource "aws_apigatewayv2_authorizer" "shoppers" {
+  api_id           = aws_apigatewayv2_api.grotto.id
+  name             = "shopper-pool"
+  authorizer_type  = "JWT"
+  identity_sources = ["$request.header.Authorization"]
+
+  jwt_configuration {
+    issuer   = "https://${aws_cognito_user_pool.shoppers.endpoint}"
+    audience = [aws_cognito_user_pool_client.site.id]
+  }
+}
+
 resource "aws_apigatewayv2_route" "post_orders" {
   api_id    = aws_apigatewayv2_api.grotto.id
   route_key = "POST /api/orders"
   target    = "integrations/${aws_apigatewayv2_integration.grotto.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.shoppers.id
 }
 
 resource "aws_apigatewayv2_route" "get_orders" {
   api_id    = aws_apigatewayv2_api.grotto.id
   route_key = "GET /api/orders"
   target    = "integrations/${aws_apigatewayv2_integration.grotto.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.shoppers.id
 }
 
 resource "aws_apigatewayv2_stage" "default" {
