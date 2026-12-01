@@ -101,7 +101,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
 
 - [x] 5. Terraform for API, Lambda and receipts table
   - [x] 5.1 Write provider, variables and DynamoDB table
-    - `providers.tf`: AWS provider with `default_tags` (`team`, `workshop = "north-pole-20261201"`), region from variable, local backend
+    - `providers.tf`: AWS provider with `default_tags` (`team`, `workshop = "flappy-kiro"`), region from variable, local backend
     - `variables.tf`: `region`, `team`, `registry_url`, `registry_token_url`, per-shop client ID and secret (sensitive)
     - `dynamodb.tf`: `receipts` table, on-demand, keys `purchaser` and `order_id`
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 7.1_

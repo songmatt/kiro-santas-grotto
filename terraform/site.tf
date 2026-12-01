@@ -20,9 +20,21 @@ locals {
   ])
 }
 
+locals {
+  # The workshop account only allows creating buckets named flappy-kiro-*.
+  site_bucket_prefix = "flappy-kiro-${var.team}-site-"
+}
+
 resource "aws_s3_bucket" "site" {
-  bucket_prefix = "${var.team}-high-street-"
+  bucket_prefix = local.site_bucket_prefix
   force_destroy = true
+
+  lifecycle {
+    precondition {
+      condition     = length(local.site_bucket_prefix) <= 37
+      error_message = "Bucket prefix is over 37 characters; use a team name of 19 characters or fewer."
+    }
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "site" {

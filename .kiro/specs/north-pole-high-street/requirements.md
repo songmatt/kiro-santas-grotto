@@ -205,7 +205,7 @@ The North Pole High Street has two shops: The Mulled Wine Stall (£4.50 per cup,
 #### Acceptance Criteria
 
 1. THE High_Street Terraform SHALL define every deployed resource, with no console changes.
-2. THE High_Street Terraform SHALL configure the AWS provider `default_tags` with `team` and `workshop` equal to `north-pole-20261201`.
+2. THE High_Street Terraform SHALL configure the AWS provider `default_tags` with `team` and `workshop` equal to `flappy-kiro`.
 3. THE High_Street Terraform SHALL deploy only to the region provided by the workshop account.
 4. THE High_Street Terraform SHALL use local state.
 5. THE High_Street SHALL use synthetic data only.

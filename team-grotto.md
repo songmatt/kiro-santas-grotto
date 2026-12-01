@@ -38,7 +38,7 @@ All data is synthetic. Every shopper and citizen is fictional.
 - Prices and limits live on the server. The browser never sends a price.
 - Refused orders store nothing.
 - Never write the registry ID to logs.
-- Tag all resources with `team` and `workshop=north-pole-20261201` using the Terraform AWS provider `default_tags`.
+- Tag all resources with `team` and `workshop=flappy-kiro` using the Terraform AWS provider `default_tags`.
 - Deploy only to the workshop account's region.
 - No console changes.
 

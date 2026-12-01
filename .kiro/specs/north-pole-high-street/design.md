@@ -2,7 +2,7 @@
 
 ## Overview
 
-The North Pole High Street lets signed-in Shoppers buy mulled wine or book Grotto visits. The back end asks the North Pole Registry one yes/no question per order and stores a Receipt only when the answer allows the sale. The Registry contract is `openapi-v1.yaml`. All data is synthetic and all infrastructure is Terraform (local state, AWS provider `default_tags` with `team` and `workshop=north-pole-20261201`, single workshop region).
+The North Pole High Street lets signed-in Shoppers buy mulled wine or book Grotto visits. The back end asks the North Pole Registry one yes/no question per order and stores a Receipt only when the answer allows the sale. The Registry contract is `openapi-v1.yaml`. All data is synthetic and all infrastructure is Terraform (local state, AWS provider `default_tags` with `team` and `workshop=flappy-kiro`, single workshop region).
 
 Key design decisions:
 
@@ -273,7 +273,7 @@ Refused and error bodies never contain the Registry_ID or citizen data.
 
 | File | Resources |
 |---|---|
-| `providers.tf` | AWS provider with `default_tags {team, workshop = "north-pole-20261201"}`, region from variable, local backend |
+| `providers.tf` | AWS provider with `default_tags {team, workshop = "flappy-kiro"}`, region from variable, local backend |
 | `variables.tf` | `region`, `team`, `registry_url`, `registry_token_url`, per-shop client id and secret (sensitive) |
 | `dynamodb.tf` | `receipts` table, on-demand billing, keys `purchaser` and `order_id` |
 | `secrets.tf` | One Secrets Manager secret per shop |

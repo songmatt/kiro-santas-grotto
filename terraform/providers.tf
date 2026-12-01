@@ -24,7 +24,7 @@ provider "aws" {
   default_tags {
     tags = {
       team     = var.team
-      workshop = "north-pole-20261201"
+      workshop = "flappy-kiro"
     }
   }
 }
