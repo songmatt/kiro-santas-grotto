@@ -120,7 +120,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - Run `terraform fmt -check` and `terraform validate`, fix any findings
     - _Requirements: 15.1, 15.2_
 
-- [ ] 6. Website and CloudFront
+- [x] 6. Website and CloudFront
   - [x] 6.1 Build the static site
     - `site/index.html`, `styles.css`, `app.js`: two shop forms (Registry_ID, quantity) sending only `{shop, registry_id, quantity}` to `/api/orders`
     - Pure `outcomeMessage(response)` with distinct text for allowed (item, quantity, total), refused, bad input, unknown citizen, registry unavailable ("not refused, try again") and other errors
@@ -129,7 +129,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - Use relative paths for assets and scripts; no build step
     - _Requirements: 6.4, 8.2, 8.3, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
-  - [ ]* 6.2 Write JS tests for `outcomeMessage` and field clearing
+  - [x]* 6.2 Write JS tests for `outcomeMessage` and field clearing
     - Files in `site/tests/` run with `node --test`; assert distinct messages and the cleared Registry_ID input
     - _Requirements: 6.4, 8.2, 12.4_
 
@@ -138,17 +138,17 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - `cloudfront.tf`: default behaviour to S3; `/api/*` ordered behaviour to the HTTP API origin with all methods, `Managed-CachingDisabled`, `Managed-AllViewerExceptHostHeader`
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 15.1_
 
-- [ ] 7. Shopper sign-in
-  - [ ] 7.1 Write Cognito Terraform
+- [x] 7. Shopper sign-in
+  - [x] 7.1 Write Cognito Terraform
     - `cognito.tf`: user pool with `allow_admin_create_user_only = true`, managed login domain, public app client (no secret, authorization code flow, PKCE, callback and logout URLs from the CloudFront domain), five `aws_cognito_user` resources `shopper1@example.com` to `shopper5@example.com` with `message_action = "SUPPRESS"`
     - _Requirements: 1.1, 1.2, 1.3, 15.5_
 
-  - [ ] 7.2 Attach JWT authorizer and write `config.js`
+  - [x] 7.2 Attach JWT authorizer and write `config.js`
     - `apigw.tf`: JWT authorizer (issuer = user pool, audience = app client) on both routes
     - `site.tf`: `config.js` object with Cognito domain, client ID and redirect URL
     - _Requirements: 1.6, 11.2, 11.3_
 
-  - [ ] 7.3 Implement browser sign-in
+  - [x] 7.3 Implement browser sign-in
     - `site/auth.js`: PKCE (verifier, S256 challenge, state), redirect to `/oauth2/authorize`, code exchange at `/oauth2/token`, tokens in `sessionStorage`, redirect to login when no valid token, sign-out clears tokens and calls `/logout`
     - Wire `getToken()` in `app.js` to send `Authorization: Bearer`
     - _Requirements: 1.2, 1.4, 1.5_

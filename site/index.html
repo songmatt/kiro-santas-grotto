@@ -10,9 +10,11 @@
   <header>
     <h1>North Pole High Street</h1>
     <p>Two shops, one question each: are you allowed? Your Registry ID is checked and never kept.</p>
+    <button id="sign-out" type="button" hidden>Sign out</button>
   </header>
+  <p id="auth-notice" role="alert" hidden></p>
 
-  <main>
+  <main hidden>
     <section class="shop" aria-labelledby="wine-title">
       <h2 id="wine-title">Mulled Wine Stall</h2>
       <p>Mulled wine is for over 18s only.</p>
@@ -43,6 +45,8 @@
   </main>
 
   <footer>Synthetic data only.</footer>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

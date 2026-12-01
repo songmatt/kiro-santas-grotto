@@ -1,0 +1,74 @@
+{
+  "columns": [
+    {
+      "id": "todo",
+      "title": "To do"
+    },
+    {
+      "id": "doing",
+      "title": "In progress"
+    },
+    {
+      "id": "done",
+      "title": "Done"
+    }
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "title": "Shopper sign-in",
+      "text": "Cognito user pool, managed login, PKCE, no secret in the browser. No self sign-up. Five synthetic shoppers in Terraform, invitation emails suppressed.",
+      "note": "",
+      "column": "todo"
+    },
+    {
+      "id": 2,
+      "title": "The website",
+      "text": "Static site on a private S3 bucket behind CloudFront. Two shop journeys, clear allowed, refused and error messages.",
+      "note": "Should have: your receipts list",
+      "column": "todo"
+    },
+    {
+      "id": 3,
+      "title": "The Grotto API",
+      "text": "On CloudFront /api/*. POST /api/orders places an order. JWT authorizer, purchaser is the token's sub.",
+      "note": "Should have: GET /api/orders",
+      "column": "todo"
+    },
+    {
+      "id": 4,
+      "title": "Receipts in DynamoDB",
+      "text": "Order ID, purchaser, shop, item, quantity, unit price, total, time, and the signal evidence.",
+      "note": "",
+      "column": "todo"
+    },
+    {
+      "id": 5,
+      "title": "Call the Registry",
+      "text": "From the Lambda with OAuth 2.0 client credentials. One client ID and secret per shop in Secrets Manager. Cache the token.",
+      "note": "",
+      "column": "todo"
+    },
+    {
+      "id": 6,
+      "title": "A mock Registry",
+      "text": "Inside the Lambda, matches the contract, used when no Registry URL is set.",
+      "note": "",
+      "column": "todo"
+    },
+    {
+      "id": 7,
+      "title": "Tests",
+      "text": "Allowed sale, refused sale, unknown citizen, bad input, wrong signal, Registry down.",
+      "note": "",
+      "column": "todo"
+    },
+    {
+      "id": 8,
+      "title": "Terraform",
+      "text": "Everything you deploy.",
+      "note": "",
+      "column": "todo"
+    }
+  ]
+}

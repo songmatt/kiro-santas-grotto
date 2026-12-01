@@ -38,3 +38,5 @@ button:disabled { opacity: .6; cursor: progress; }
 .result.refused { color: var(--red); }
 .result.error { color: var(--amber); }
 footer { text-align: center; padding: 1rem; font-size: .85rem; color: #555; }
+#sign-out { margin-top: .5rem; background: #fff; color: var(--red); }
+#auth-notice { max-width: 56rem; margin: 1rem auto; padding: 0 1rem; color: var(--amber); font-weight: 600; }
