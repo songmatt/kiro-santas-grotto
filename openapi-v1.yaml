@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: North Pole Registry Signals API
+  version: 1.0.0
+  description: >
+    Answers a single yes/no question about a single citizen for an authenticated
+    retailer. Never returns any part of the underlying record. All data is synthetic.
+    Retailers authenticate with OAuth 2.0 client credentials. The retailer is
+    identified from the access token, never from the request body.
+servers:
+  - url: https://{api_id}.execute-api.{region}.amazonaws.com
+    variables:
+      api_id:
+        default: example
+      region:
+        default: eu-west-2
+security:
+  - retailerAuth: [signals/over_18, signals/on_nice_list]
+paths:
+  /signals:
+    post:
+      operationId: requestSignal
+      summary: Request a signal about a citizen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignalRequest'
+      responses:
+        '200':
+          description: Signal issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignalResponse'
+        '400':
+          description: Missing or unsupported signal, malformed registry_id, invalid JSON
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Missing, expired or invalid access token (returned by API Gateway)
+        '403':
+          description: Token is valid but the retailer is not registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Unknown registry_id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Anything else
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    retailerAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://{domain}.auth.eu-west-2.amazoncognito.com/oauth2/token
+          scopes:
+            signals/over_18: Ask whether a citizen is over 18
+            signals/on_nice_list: Ask whether a citizen is on the Nice List
+  schemas:
+    SignalRequest:
+      type: object
+      additionalProperties: false
+      required: [registry_id, signal]
+      properties:
+        registry_id:
+          type: string
+          pattern: '^NP-[0-9]{6}$'
+          example: NP-000123
+        signal:
+          type: string
+          enum: [over_18, on_nice_list]
+    SignalResponse:
+      type: object
+      additionalProperties: false
+      required: [signal, result, issued_at, expires_at]
+      properties:
+        signal:
+          type: string
+          enum: [over_18, on_nice_list]
+        result:
+          type: boolean
+        issued_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          description: issued_at plus 1 hour.
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          enum: [bad_request, forbidden, not_found, internal_error]
+        message:
+          type: string
