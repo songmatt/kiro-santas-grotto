@@ -120,7 +120,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - Run `terraform fmt -check` and `terraform validate`, fix any findings
     - _Requirements: 15.1, 15.2_
 
-- [ ] 6. Website and CloudFront
+- [x] 6. Website and CloudFront
   - [x] 6.1 Build the static site
     - `site/index.html`, `styles.css`, `app.js`: two shop forms (Registry_ID, quantity) sending only `{shop, registry_id, quantity}` to `/api/orders`
     - Pure `outcomeMessage(response)` with distinct text for allowed (item, quantity, total), refused, bad input, unknown citizen, registry unavailable ("not refused, try again") and other errors
@@ -129,7 +129,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - Use relative paths for assets and scripts; no build step
     - _Requirements: 6.4, 8.2, 8.3, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
-  - [ ]* 6.2 Write JS tests for `outcomeMessage` and field clearing
+  - [x]* 6.2 Write JS tests for `outcomeMessage` and field clearing
     - Files in `site/tests/` run with `node --test`; assert distinct messages and the cleared Registry_ID input
     - _Requirements: 6.4, 8.2, 12.4_
 
