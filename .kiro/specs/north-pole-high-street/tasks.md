@@ -121,7 +121,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - _Requirements: 15.1, 15.2_
 
 - [ ] 6. Website and CloudFront
-  - [ ] 6.1 Build the static site
+  - [x] 6.1 Build the static site
     - `site/index.html`, `styles.css`, `app.js`: two shop forms (Registry_ID, quantity) sending only `{shop, registry_id, quantity}` to `/api/orders`
     - Pure `outcomeMessage(response)` with distinct text for allowed (item, quantity, total), refused, bad input, unknown citizen, registry unavailable ("not refused, try again") and other errors
     - Clear the Registry_ID field after every attempt; never put it in URLs or storage
@@ -133,7 +133,7 @@ Req 14 example tests (2.4) are not marked optional because the brief requires th
     - Files in `site/tests/` run with `node --test`; assert distinct messages and the cleared Registry_ID input
     - _Requirements: 6.4, 8.2, 12.4_
 
-  - [ ] 6.3 Write S3 and CloudFront Terraform
+  - [x] 6.3 Write S3 and CloudFront Terraform
     - `site.tf`: private bucket with public access blocked, OAC, bucket policy for the distribution, `aws_s3_object` for each site file
     - `cloudfront.tf`: default behaviour to S3; `/api/*` ordered behaviour to the HTTP API origin with all methods, `Managed-CachingDisabled`, `Managed-AllViewerExceptHostHeader`
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 15.1_
